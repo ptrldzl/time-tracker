@@ -337,14 +337,14 @@ const TimeTracker = () => {
     });
 
     return (
-      <div className="bg-white rounded-3xl p-6 shadow-2xl border-4 border-blue-200">
-        <h2 className="text-3xl font-bold mb-6 text-blue-600" style={{ fontFamily: 'Pacifico, cursive' }}>⭐ Today&apos;s Timeline</h2>
+      <div className="bg-white rounded-3xl p-4 sm:p-6 shadow-2xl border-4 border-blue-200">
+        <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-blue-600" style={{ fontFamily: 'Pacifico, cursive' }}>⭐ Today&apos;s Timeline</h2>
         
         <div className="space-y-1">
           {hours.map(({ hour, label, workedPercentage, workedMinutes }) => (
-            <div key={hour} className="flex items-center gap-2">
-              <div className="w-16 text-xs text-purple-400 text-right font-semibold">{label}</div>
-              <div className="flex-1 h-6 bg-pink-50 rounded-full relative overflow-hidden border-2 border-pink-200">
+            <div key={hour} className="flex items-center gap-1 sm:gap-2">
+              <div className="w-12 sm:w-16 text-xs text-purple-400 text-right font-semibold">{label}</div>
+              <div className="flex-1 h-5 sm:h-6 bg-pink-50 rounded-full relative overflow-hidden border-2 border-pink-200">
                 <div 
                   className="h-full bg-gradient-to-r from-pink-400 to-purple-400 transition-all duration-300 rounded-full"
                   style={{ width: `${workedPercentage}%` }}
@@ -359,7 +359,7 @@ const TimeTracker = () => {
           ))}
         </div>
 
-        <div className="mt-4 flex items-center gap-4 text-sm text-purple-600 font-semibold">
+        <div className="mt-4 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 text-xs sm:text-sm text-purple-600 font-semibold">
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 bg-gradient-to-r from-pink-400 to-purple-400 rounded"></div>
             <span>Working Time 💖</span>
@@ -374,78 +374,78 @@ const TimeTracker = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-300 via-purple-200 to-blue-200 text-gray-800 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-pink-300 via-purple-200 to-blue-200 text-gray-800 p-3 sm:p-4">
       <style jsx>{`
         @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
       `}</style>
       <div className="max-w-6xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 bg-clip-text text-transparent py-5" style={{ fontFamily: 'Pacifico, cursive' }}>✨Oj&apos;s  Time Tracker ✨</h1>
-          <div className="flex gap-3">
+        <div className="flex flex-col sm:flex-row justify-between items-center mb-6 sm:mb-8 gap-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 bg-clip-text text-transparent py-3 sm:py-5 text-center sm:text-left" style={{ fontFamily: 'Pacifico, cursive' }}>✨Oj&apos;s  Time Tracker ✨</h1>
+          <div className="flex gap-2 sm:gap-3">
             <button
               onClick={() => setViewMode('tracker')}
-              className={`px-5 py-2.5 rounded-full flex items-center gap-2 transition shadow-lg font-semibold ${
+              className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-full flex items-center gap-1 sm:gap-2 transition shadow-lg font-semibold text-sm sm:text-base ${
                 viewMode === 'tracker' ? 'bg-gradient-to-r from-pink-400 to-pink-500 text-white' : 'bg-white text-pink-500 hover:shadow-xl'
               }`}
             >
-              <Clock size={20} />
-              Tracker
+              <Clock size={18} className="sm:w-5 sm:h-5" />
+              <span className="hidden sm:inline">Tracker</span>
             </button>
             <button
               onClick={() => setViewMode('analytics')}
-              className={`px-5 py-2.5 rounded-full flex items-center gap-2 transition shadow-lg font-semibold ${
+              className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-full flex items-center gap-1 sm:gap-2 transition shadow-lg font-semibold text-sm sm:text-base ${
                 viewMode === 'analytics' ? 'bg-gradient-to-r from-purple-400 to-purple-500 text-white' : 'bg-white text-purple-500 hover:shadow-xl'
               }`}
             >
-              <BarChart3 size={20} />
-              Analytics
+              <BarChart3 size={18} className="sm:w-5 sm:h-5" />
+              <span className="hidden sm:inline">Analytics</span>
             </button>
           </div>
         </div>
 
         {viewMode === 'tracker' ? (
-          <div className="space-y-6">
-            <div className="flex gap-4 justify-center">
+          <div className="space-y-4 sm:space-y-6">
+            <div className="flex gap-2 sm:gap-4 justify-center">
               <button
                 onClick={() => switchMode('stopwatch')}
-                className={`px-8 py-3 rounded-full flex items-center gap-2 transition shadow-lg font-semibold ${
+                className={`px-4 sm:px-8 py-2 sm:py-3 rounded-full flex items-center gap-1 sm:gap-2 transition shadow-lg font-semibold text-sm sm:text-base ${
                   mode === 'stopwatch' ? 'bg-gradient-to-r from-pink-400 to-pink-500 text-white' : 'bg-white text-pink-500 hover:shadow-xl'
                 }`}
               >
-                <Clock size={20} />
-                ⏱️ Stopwatch
+                <Clock size={18} className="sm:w-5 sm:h-5" />
+                ⏱️ <span className="hidden xs:inline">Stopwatch</span>
               </button>
               <button
                 onClick={() => switchMode('timer')}
-                className={`px-8 py-3 rounded-full flex items-center gap-2 transition shadow-lg font-semibold ${
+                className={`px-4 sm:px-8 py-2 sm:py-3 rounded-full flex items-center gap-1 sm:gap-2 transition shadow-lg font-semibold text-sm sm:text-base ${
                   mode === 'timer' ? 'bg-gradient-to-r from-purple-400 to-purple-500 text-white' : 'bg-white text-purple-500 hover:shadow-xl'
                 }`}
               >
-                <Timer size={20} />
-                ⏲️ Timer
+                <Timer size={18} className="sm:w-5 sm:h-5" />
+                ⏲️ <span className="hidden xs:inline">Timer</span>
               </button>
             </div>
 
-            <div className="bg-white rounded-3xl p-12 text-center shadow-2xl border-4 border-pink-200">
-              <div className="text-7xl font-mono font-bold mb-8 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 bg-clip-text text-transparent">
+            <div className="bg-white rounded-3xl p-6 sm:p-12 text-center shadow-2xl border-4 border-pink-200">
+              <div className="text-4xl sm:text-5xl md:text-7xl font-mono font-bold mb-6 sm:mb-8 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 bg-clip-text text-transparent">
                 {mode === 'stopwatch' ? formatTime(elapsedTime) : formatTime(timerRemaining)}
               </div>
 
               {mode === 'timer' && !isRunning && (
-                <div className="mb-8">
+                <div className="mb-6 sm:mb-8">
                   {isEditingTimer ? (
-                    <div className="flex gap-2 justify-center items-center">
+                    <div className="flex flex-col sm:flex-row gap-2 justify-center items-center">
                       <input
                         type="number"
                         value={tempMinutes}
                         onChange={(e) => setTempMinutes(e.target.value)}
-                        className="w-24 px-4 py-2 bg-pink-50 border-2 border-pink-300 rounded-full text-center text-pink-600 font-semibold"
+                        className="w-20 sm:w-24 px-3 sm:px-4 py-2 bg-pink-50 border-2 border-pink-300 rounded-full text-center text-pink-600 font-semibold text-sm sm:text-base"
                         placeholder="Minutes"
                       />
-                      <span className="text-pink-600 font-semibold">minutes</span>
+                      <span className="text-pink-600 font-semibold text-sm sm:text-base">minutes</span>
                       <button
                         onClick={setTimerMinutes}
-                        className="px-4 py-2 bg-gradient-to-r from-pink-400 to-pink-500 text-white rounded-full hover:shadow-lg font-semibold"
+                        className="px-4 py-2 bg-gradient-to-r from-pink-400 to-pink-500 text-white rounded-full hover:shadow-lg font-semibold text-sm sm:text-base"
                       >
                         Set ✨
                       </button>
@@ -456,7 +456,7 @@ const TimeTracker = () => {
                         setIsEditingTimer(true);
                         setTempMinutes(Math.floor(timerDuration / 60).toString());
                       }}
-                      className="text-pink-500 hover:text-purple-500 font-semibold"
+                      className="text-pink-500 hover:text-purple-500 font-semibold text-sm sm:text-base"
                     >
                       💖 Set Timer Duration
                     </button>
@@ -464,29 +464,29 @@ const TimeTracker = () => {
                 </div>
               )}
 
-              <div className="flex gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
                 {!isRunning ? (
                   <button
                     onClick={handleStart}
-                    className="px-10 py-5 bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white rounded-full flex items-center gap-2 text-xl transition shadow-lg font-semibold"
+                    className="px-8 sm:px-10 py-4 sm:py-5 bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white rounded-full flex items-center justify-center gap-2 text-lg sm:text-xl transition shadow-lg font-semibold"
                   >
-                    <Play size={24} />
+                    <Play size={20} className="sm:w-6 sm:h-6" />
                     Start ⭐
                   </button>
                 ) : (
                   <button
                     onClick={handleStop}
-                    className="px-10 py-5 bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white rounded-full flex items-center gap-2 text-xl transition shadow-lg font-semibold"
+                    className="px-8 sm:px-10 py-4 sm:py-5 bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white rounded-full flex items-center justify-center gap-2 text-lg sm:text-xl transition shadow-lg font-semibold"
                   >
-                    <Pause size={24} />
+                    <Pause size={20} className="sm:w-6 sm:h-6" />
                     Stop 🌟
                   </button>
                 )}
                 <button
                   onClick={handleReset}
-                  className="px-10 py-5 bg-white hover:bg-pink-50 text-pink-500 rounded-full flex items-center gap-2 text-xl transition border-4 border-pink-300 font-semibold"
+                  className="px-8 sm:px-10 py-4 sm:py-5 bg-white hover:bg-pink-50 text-pink-500 rounded-full flex items-center justify-center gap-2 text-lg sm:text-xl transition border-4 border-pink-300 font-semibold"
                 >
-                  <RotateCcw size={24} />
+                  <RotateCcw size={20} className="sm:w-6 sm:h-6" />
                   Reset 🔄
                 </button>
               </div>
@@ -494,35 +494,35 @@ const TimeTracker = () => {
 
             {renderTimelineBar()}
 
-            <div className="bg-white rounded-3xl p-6 shadow-2xl border-4 border-purple-200">
-              <h2 className="text-3xl font-bold mb-4 text-purple-600" style={{ fontFamily: 'Pacifico, cursive' }}>💖 Today&apos;s Sessions</h2>
-              <div className="text-5xl font-bold bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent mb-6">{getTodayTotal()}</div>
+            <div className="bg-white rounded-3xl p-4 sm:p-6 shadow-2xl border-4 border-purple-200">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 text-purple-600" style={{ fontFamily: 'Pacifico, cursive' }}>💖 Today&apos;s Sessions</h2>
+              <div className="text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent mb-4 sm:mb-6">{getTodayTotal()}</div>
               
               <div className="space-y-2">
                 {getTodaySessions().map((session, idx) => (
-                  <div key={idx} className="bg-gradient-to-r from-pink-50 to-purple-50 rounded-2xl p-4 flex justify-between items-center border-2 border-pink-200 shadow-md">
+                  <div key={idx} className="bg-gradient-to-r from-pink-50 to-purple-50 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-2 border-pink-200 shadow-md">
                     <div>
-                      <span className="text-sm text-purple-600 font-semibold">
+                      <span className="text-xs sm:text-sm text-purple-600 font-semibold">
                         {new Date(session.startTime).toLocaleTimeString()} - {session.endTime ? new Date(session.endTime).toLocaleTimeString() : 'In Progress ✨'}
                       </span>
                     </div>
-                    <div className="font-mono font-bold text-pink-600">{formatTime(session.duration)}</div>
+                    <div className="font-mono font-bold text-pink-600 text-sm sm:text-base">{formatTime(session.duration)}</div>
                   </div>
                 ))}
                 {getTodaySessions().length === 0 && (
-                  <p className="text-purple-400 text-center py-4 font-semibold">No sessions today yet 🌸</p>
+                  <p className="text-purple-400 text-center py-4 font-semibold text-sm sm:text-base">No sessions today yet 🌸</p>
                 )}
               </div>
             </div>
           </div>
         ) : (
-          <div className="space-y-6">
-            <div className="flex gap-2 justify-center">
+          <div className="space-y-4 sm:space-y-6">
+            <div className="flex flex-wrap gap-2 justify-center">
               {(['today', 'week', 'month', 'year'] as TimeRange[]).map(range => (
                 <button
                   key={range}
                   onClick={() => setTimeRange(range)}
-                  className={`px-5 py-2.5 rounded-full capitalize transition shadow-lg font-semibold ${
+                  className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full capitalize transition shadow-lg font-semibold text-sm sm:text-base ${
                     timeRange === range ? 'bg-gradient-to-r from-pink-400 to-purple-400 text-white' : 'bg-white text-purple-500 hover:shadow-xl'
                   }`}
                 >
@@ -531,15 +531,15 @@ const TimeTracker = () => {
               ))}
             </div>
 
-            <div className="bg-white rounded-3xl p-6 shadow-2xl border-4 border-pink-200">
-              <h2 className="text-3xl font-bold mb-6 text-pink-600" style={{ fontFamily: 'Pacifico, cursive' }}>💫 Work Hours</h2>
-              <ResponsiveContainer width="100%" height={300}>
+            <div className="bg-white rounded-3xl p-4 sm:p-6 shadow-2xl border-4 border-pink-200">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-pink-600" style={{ fontFamily: 'Pacifico, cursive' }}>💫 Work Hours</h2>
+              <ResponsiveContainer width="100%" height={250} className="sm:h-[300px]">
                 <BarChart data={getChartData()}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#f9a8d4" />
-                  <XAxis dataKey="date" stroke="#a855f7" />
-                  <YAxis stroke="#a855f7" />
+                  <XAxis dataKey="date" stroke="#a855f7" tick={{ fontSize: 12 }} />
+                  <YAxis stroke="#a855f7" tick={{ fontSize: 12 }} />
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#fff', border: '2px solid #f9a8d4', borderRadius: '1rem' }}
+                    contentStyle={{ backgroundColor: '#fff', border: '2px solid #f9a8d4', borderRadius: '1rem', fontSize: '12px' }}
                     labelStyle={{ color: '#db2777', fontWeight: 'bold' }}
                   />
                   <Bar dataKey="hours" fill="url(#colorGradient)" radius={[12, 12, 0, 0]} />
@@ -553,23 +553,23 @@ const TimeTracker = () => {
               </ResponsiveContainer>
             </div>
 
-            <div className="bg-white rounded-3xl p-6 shadow-2xl border-4 border-blue-200">
-              <h2 className="text-3xl font-bold mb-4 text-blue-600" style={{ fontFamily: 'Pacifico, cursive' }}>🌈 Daily Breakdown</h2>
-              <div className="space-y-3">
+            <div className="bg-white rounded-3xl p-4 sm:p-6 shadow-2xl border-4 border-blue-200">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 text-blue-600" style={{ fontFamily: 'Pacifico, cursive' }}>🌈 Daily Breakdown</h2>
+              <div className="space-y-2 sm:space-y-3">
                 {getDayData().reverse().map((day, idx) => (
-                  <div key={idx} className="bg-gradient-to-r from-pink-50 to-blue-50 rounded-2xl p-4 border-2 border-purple-200 shadow-md">
+                  <div key={idx} className="bg-gradient-to-r from-pink-50 to-blue-50 rounded-2xl p-3 sm:p-4 border-2 border-purple-200 shadow-md">
                     <div className="flex justify-between items-center mb-2">
                       <div className="flex items-center gap-2">
-                        <Calendar size={20} className="text-purple-500" />
-                        <span className="font-bold text-purple-600">{new Date(day.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</span>
+                        <Calendar size={18} className="sm:w-5 sm:h-5 text-purple-500" />
+                        <span className="font-bold text-purple-600 text-sm sm:text-base">{new Date(day.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</span>
                       </div>
-                      <span className="text-xl font-bold bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">{(day.totalMinutes / 60).toFixed(1)}h ✨</span>
+                      <span className="text-lg sm:text-xl font-bold bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">{(day.totalMinutes / 60).toFixed(1)}h ✨</span>
                     </div>
-                    <div className="text-sm text-purple-500 font-semibold">{day.sessions.length} session{day.sessions.length !== 1 ? 's' : ''} 💖</div>
+                    <div className="text-xs sm:text-sm text-purple-500 font-semibold">{day.sessions.length} session{day.sessions.length !== 1 ? 's' : ''} 💖</div>
                   </div>
                 ))}
                 {getDayData().length === 0 && (
-                  <p className="text-purple-400 text-center py-8 font-semibold">No data for this period 🌸</p>
+                  <p className="text-purple-400 text-center py-6 sm:py-8 font-semibold text-sm sm:text-base">No data for this period 🌸</p>
                 )}
               </div>
             </div>
