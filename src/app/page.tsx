@@ -380,7 +380,7 @@ const TimeTracker = () => {
       `}</style>
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 bg-clip-text text-transparent py-5" style={{ fontFamily: 'Pacifico, cursive' }}>✨Oj's Time Tracker ✨</h1>
+          <h1 className="text-5xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 bg-clip-text text-transparent py-5" style={{ fontFamily: 'Pacifico, cursive' }}>✨Oj&apos;s  Time Tracker ✨</h1>
           <div className="flex gap-3">
             <button
               onClick={() => setViewMode('tracker')}
